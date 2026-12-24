@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesli Teleprompter</title>
+<meta name="description" content="Konuştukça ilerleyen teleprompter. A teleprompter that follows your voice.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="setup">
+  <section class="write">
+    <div class="head">
+      <label for="text" data-t="script"></label>
+      <button id="ui" class="quiet"></button>
+    </div>
+    <div class="library">
+      <select id="scripts" data-label="savedScripts"></select>
+      <button id="add" data-t="newScript"></button>
+      <button id="import" data-t="openFile"></button>
+      <button id="remove" data-t="remove"></button>
+      <input id="file" type="file" accept=".txt,.md,text/plain" hidden>
+    </div>
+    <textarea id="text" spellcheck="false" data-placeholder="placeholder"></textarea>
+    <div class="foot"><span id="count"></span><span data-t="cueHelp"></span></div>
+  </section>
+  <aside>
+    <div class="field">
+      <label for="mode" data-t="mode"></label>
+      <select id="mode">
+        <option value="voice" data-t="modeVoice"></option>
+        <option value="auto" data-t="modeAuto"></option>
+      </select>
+    </div>
+    <div class="field voice-only">
+      <label for="lang" data-t="speechLang"></label>
+      <select id="lang">
+        <option value="tr-TR">Türkçe</option>
+        <option value="en-US">English</option>
+        <option value="de-DE">Deutsch</option>
+        <option value="fr-FR">Français</option>
+        <option value="es-ES">Español</option>
+        <option value="it-IT">Italiano</option>
+        <option value="pt-BR">Português</option>
+        <option value="nl-NL">Nederlands</option>
+      </select>
+    </div>
+    <div class="field auto-only">
+      <div class="row"><label for="wpm" data-t="speed"></label><output id="wpmOut"></output></div>
+      <input id="wpm" type="range" min="60" max="260" step="5">
+    </div>
+    <div class="field">
+      <div class="row"><label for="ahead" data-t="visible"></label><output id="aheadOut"></output></div>
+      <input id="ahead" type="range" min="1" max="10">
+      <small data-t="visibleHelp"></small>
+    </div>
+    <div class="field">
+      <div class="row"><label for="size" data-t="size"></label><output id="sizeOut"></output></div>
+      <input id="size" type="range" min="28" max="180" step="4">
+    </div>
+    <div class="field">
+      <div class="row"><label for="place" data-t="place"></label><output id="placeOut"></output></div>
+      <input id="place" type="range" min="15" max="75" step="5">
+      <small data-t="placeHelp"></small>
+    </div>
+    <div class="field voice-only">
+      <label for="lead" data-t="lead"></label>
+      <select id="lead">
+        <option value="0" data-t="off"></option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+      <small data-t="leadHelp"></small>
+    </div>
+    <label class="check"><input id="mirror" type="checkbox"> <span data-t="mirror"></span></label>
+    <p class="note voice-only" data-t="privacy"></p>
+    <p class="warn" id="unsupported" data-t="unsupported" hidden></p>
+    <button id="start" data-t="start"></button>
+  </aside>
+</main>
+
+<div id="stage" hidden>
+  <div id="view">
+    <div id="cue" hidden></div>
+    <div id="strip"></div>
+    <div id="done" hidden><div data-t="finished"></div><small id="summary"></small></div>
+  </div>
+  <div id="msg" role="alert" hidden></div>
+  <div id="bar">
+    <span id="state"></span>
+    <span id="heard"></span>
+    <span id="clock"></span>
+    <span id="pct"></span>
+    <button id="back" data-t="back"></button>
+    <button id="fwd" data-t="forward"></button>
+    <button id="restart" data-t="restart"></button>
+    <button id="pause"></button>
+    <button id="full" data-t="full"></button>
+    <button id="exit" data-t="exit"></button>
+  </div>
+</div>
+
+<script src="takip.js"></script>
+<script src="dil.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
